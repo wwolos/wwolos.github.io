@@ -1,4 +1,27 @@
-// All portfolio content lives here. Entries marked `sample: true` are placeholders.
+// ─────────────────────────────────────────────────────────────────────────────
+// ALL TEXT ON THE SITE LIVES IN THIS FILE.
+// Edit the words between the quotes; the layout picks the changes up by itself.
+//   - `profile`  : name, intro, about text, facts and contact details
+//   - `timeline` : experiences and projects, newest first
+//   - `labels`   : small interface words (menu, section titles, hints)
+// Entries with `sample: true` are placeholders; set it to `false` once the text is real.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** The parts of the placeholder board that can be hovered in the 3D viewer. */
+export type PcbPartId =
+  | "mcu"
+  | "drivers"
+  | "capacitors"
+  | "terminal"
+  | "usb"
+  | "header"
+  | "crystal"
+  | "led";
+
+export interface PcbPartInfo {
+  name: string;
+  description: string;
+}
 
 export type TimelineKind = "experience" | "project" | "education";
 
@@ -11,7 +34,12 @@ export interface TimelineEntry {
   summary: string;
   tags: string[];
   /** Set for PCB projects: shows the interactive 3D board viewer. */
-  pcb?: { caption: string; specs: { label: string; value: string }[] };
+  pcb?: {
+    caption: string;
+    specs: { label: string; value: string }[];
+    /** Text shown when a part of the board is hovered. */
+    parts: Record<PcbPartId, PcbPartInfo>;
+  };
   sample: boolean;
 }
 
@@ -46,12 +74,46 @@ export const timeline: TimelineEntry[] = [
       "A compact three-phase driver board for small robot joints, with current sensing on every phase and a USB-C port for configuration.",
     tags: ["PCB", "KiCad", "Motor control", "Firmware"],
     pcb: {
-      caption: "Sample board model — drag to rotate",
+      caption: "Sample board model — drag to rotate, hover a part",
       specs: [
         { label: "Layers", value: "4" },
         { label: "Size", value: "60 × 40 mm" },
         { label: "Supply", value: "12–24 V" },
       ],
+      parts: {
+        mcu: {
+          name: "Microcontroller",
+          description: "Runs the control loop: reads the phase currents and decides when each transistor switches.",
+        },
+        drivers: {
+          name: "Power transistors",
+          description: "Six MOSFETs forming three half-bridges, one per motor phase.",
+        },
+        capacitors: {
+          name: "Bulk capacitors",
+          description: "Smooth the supply voltage and absorb the current spikes from switching the motor.",
+        },
+        terminal: {
+          name: "Motor terminal",
+          description: "Screw terminal for the three motor phase wires.",
+        },
+        usb: {
+          name: "USB-C port",
+          description: "Used to configure the controller and update its firmware.",
+        },
+        header: {
+          name: "Debug header",
+          description: "Programming and debug pins, plus a spare serial port.",
+        },
+        crystal: {
+          name: "Crystal",
+          description: "Gives the microcontroller a precise clock.",
+        },
+        led: {
+          name: "Status LED",
+          description: "Shows that the board is powered and running.",
+        },
+      },
     },
     sample: true,
   },
@@ -98,3 +160,20 @@ export const timeline: TimelineEntry[] = [
     sample: true,
   },
 ];
+
+export const labels = {
+  nav: { about: "About", timeline: "Timeline", contact: "Contact" },
+  sections: { about: "About", timeline: "Experience & projects", contact: "Contact" },
+  kinds: { experience: "Experience", project: "Project", education: "Education", pcb: "PCB project" },
+  sampleTag: "sample",
+  viewer: {
+    loading: "Loading board…",
+    hoverHint: "Hover a part to see what it does",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    reset: "Reset view",
+  },
+  site: {
+    description: "Portfolio of electronics and robotics work: circuit boards, embedded systems and robots.",
+  },
+};

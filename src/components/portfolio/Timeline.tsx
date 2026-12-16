@@ -1,22 +1,16 @@
 import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 
-import type { TimelineEntry, TimelineKind } from "@/data/portfolio";
+import { labels, type TimelineEntry } from "@/data/portfolio";
 
 // three.js only runs in the browser: keep it out of the server render.
 const PcbViewer = lazy(() => import("./PcbViewer"));
-
-const KIND_LABEL: Record<TimelineKind, string> = {
-  experience: "Experience",
-  project: "Project",
-  education: "Education",
-};
 
 function ViewerFrame({ entry }: { entry: TimelineEntry }) {
   if (!entry.pcb) return null;
   const placeholder = (
     <div className="flex h-full items-center justify-center font-mono text-xs text-muted-foreground">
-      Loading board…
+      {labels.viewer.loading}
     </div>
   );
   return (
@@ -24,7 +18,7 @@ function ViewerFrame({ entry }: { entry: TimelineEntry }) {
       <div className="bg-grid aspect-[16/10] w-full">
         <ClientOnly fallback={placeholder}>
           <Suspense fallback={placeholder}>
-            <PcbViewer label={`3D view of ${entry.title}`} />
+            <PcbViewer label={`3D view of ${entry.title}`} parts={entry.pcb.parts} />
           </Suspense>
         </ClientOnly>
       </div>
@@ -63,10 +57,12 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
               <span className="text-foreground">{entry.period}</span>
               <span aria-hidden>/</span>
               <span className="tracking-wider uppercase">
-                {entry.pcb ? "PCB project" : KIND_LABEL[entry.kind]}
+                {entry.pcb ? labels.kinds.pcb : labels.kinds[entry.kind]}
               </span>
               {entry.sample && (
-                <span className="rounded border border-dashed border-border px-1.5 py-0.5">sample</span>
+                <span className="rounded border border-dashed border-border px-1.5 py-0.5">
+                  {labels.sampleTag}
+                </span>
               )}
             </div>
             <h3 className="mt-2 text-lg font-medium text-foreground">

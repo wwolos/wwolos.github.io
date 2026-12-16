@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Timeline } from "@/components/portfolio/Timeline";
-import { profile, timeline } from "@/data/portfolio";
+import { labels, profile, timeline } from "@/data/portfolio";
 
 const TITLE = `${profile.name} — ${profile.role}`;
-const DESCRIPTION = "Portfolio of electronics and robotics work: circuit boards, embedded systems and robots.";
+const DESCRIPTION = labels.site.description;
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -64,13 +64,13 @@ function Index() {
         <span className="font-mono text-sm">{profile.name}</span>
         <nav className="flex gap-5 font-mono text-xs text-muted-foreground">
           <a href="#about" className="transition-colors hover:text-foreground">
-            About
+            {labels.nav.about}
           </a>
           <a href="#timeline" className="transition-colors hover:text-foreground">
-            Timeline
+            {labels.nav.timeline}
           </a>
           <a href="#contact" className="transition-colors hover:text-foreground">
-            Contact
+            {labels.nav.contact}
           </a>
         </nav>
       </header>
@@ -84,7 +84,7 @@ function Index() {
         </section>
 
         <section id="about" className="scroll-mt-8 pb-24">
-          <SectionLabel index="01">About</SectionLabel>
+          <SectionLabel index="01">{labels.sections.about}</SectionLabel>
           <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="space-y-4 leading-relaxed text-muted-foreground">
               {profile.about.map((paragraph) => (
@@ -103,14 +103,14 @@ function Index() {
         </section>
 
         <section id="timeline" className="scroll-mt-8 pb-24">
-          <SectionLabel index="02">Experience & projects</SectionLabel>
+          <SectionLabel index="02">{labels.sections.timeline}</SectionLabel>
           <div className="mt-10">
             <Timeline entries={timeline} />
           </div>
         </section>
 
         <section id="contact" className="scroll-mt-8 pb-24">
-          <SectionLabel index="03">Contact</SectionLabel>
+          <SectionLabel index="03">{labels.sections.contact}</SectionLabel>
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
             {profile.contact.map((item) => (
               <div key={item.label} className="min-w-0">
