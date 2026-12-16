@@ -7,18 +7,21 @@
 // Entries with `sample: true` are placeholders; set it to `false` once the text is real.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** The parts of the placeholder board that can be hovered in the 3D viewer. */
-export type PcbPartId =
-  | "mcu"
-  | "drivers"
-  | "capacitors"
-  | "terminal"
-  | "usb"
-  | "header"
-  | "crystal"
-  | "led";
+// ── 3D BOARD MODELS ──────────────────────────────────────────────────────────
+// Each PCB project has its own model file in GLB format (KiCad: File > Export > GLB).
+//   1. Add the file to the project (uploading it in the Lovable chat is the easy way)
+//      and import it below, next to `sampleBoard`.
+//   2. Set the project's `pcb.model` to it. Any web address of a GLB file works too.
+//   3. In `pcb.parts`, add one item per part that should have a description. `node` is
+//      the name that part has inside the model file (for a KiCad export, usually its
+//      reference such as "U1"). In the Lovable preview, hovering a part that has no
+//      description yet shows its name in the corner of the viewer, ready to copy here.
+//      Parts you do not list simply have no description.
+import sampleBoard from "@/assets/models/sample-motor-controller.glb.asset.json";
 
-export interface PcbPartInfo {
+export interface PcbPart {
+  /** Name of the part inside the 3D model file. */
+  node: string;
   name: string;
   description: string;
 }
@@ -35,10 +38,12 @@ export interface TimelineEntry {
   tags: string[];
   /** Set for PCB projects: shows the interactive 3D board viewer. */
   pcb?: {
+    /** Address of this board's GLB model file. */
+    model: string;
     caption: string;
     specs: { label: string; value: string }[];
-    /** Text shown when a part of the board is hovered. */
-    parts: Record<PcbPartId, PcbPartInfo>;
+    /** Parts that show a description when hovered. */
+    parts: PcbPart[];
   };
   sample: boolean;
 }
@@ -74,46 +79,57 @@ export const timeline: TimelineEntry[] = [
       "A compact three-phase driver board for small robot joints, with current sensing on every phase and a USB-C port for configuration.",
     tags: ["PCB", "KiCad", "Motor control", "Firmware"],
     pcb: {
+      model: sampleBoard.url,
       caption: "Sample board model — drag to rotate, hover a part",
       specs: [
         { label: "Layers", value: "4" },
         { label: "Size", value: "60 × 40 mm" },
         { label: "Supply", value: "12–24 V" },
       ],
-      parts: {
-        mcu: {
+      parts: [
+        {
+          node: "mcu",
           name: "Microcontroller",
-          description: "Runs the control loop: reads the phase currents and decides when each transistor switches.",
+          description:
+            "Runs the control loop: reads the phase currents and decides when each transistor switches.",
         },
-        drivers: {
+        {
+          node: "drivers",
           name: "Power transistors",
           description: "Six MOSFETs forming three half-bridges, one per motor phase.",
         },
-        capacitors: {
+        {
+          node: "capacitors",
           name: "Bulk capacitors",
-          description: "Smooth the supply voltage and absorb the current spikes from switching the motor.",
+          description:
+            "Smooth the supply voltage and absorb the current spikes from switching the motor.",
         },
-        terminal: {
+        {
+          node: "terminal",
           name: "Motor terminal",
           description: "Screw terminal for the three motor phase wires.",
         },
-        usb: {
+        {
+          node: "usb",
           name: "USB-C port",
           description: "Used to configure the controller and update its firmware.",
         },
-        header: {
+        {
+          node: "header",
           name: "Debug header",
           description: "Programming and debug pins, plus a spare serial port.",
         },
-        crystal: {
+        {
+          node: "crystal",
           name: "Crystal",
           description: "Gives the microcontroller a precise clock.",
         },
-        led: {
+        {
+          node: "led",
           name: "Status LED",
           description: "Shows that the board is powered and running.",
         },
-      },
+      ],
     },
     sample: true,
   },
@@ -123,8 +139,7 @@ export const timeline: TimelineEntry[] = [
     kind: "experience",
     title: "Role or activity",
     place: "Company or organisation",
-    summary:
-      "A short description of what you did here and what you were responsible for.",
+    summary: "A short description of what you did here and what you were responsible for.",
     tags: ["Skill one", "Skill two"],
     sample: true,
   },
@@ -164,16 +179,23 @@ export const timeline: TimelineEntry[] = [
 export const labels = {
   nav: { about: "About", timeline: "Timeline", contact: "Contact" },
   sections: { about: "About", timeline: "Experience & projects", contact: "Contact" },
-  kinds: { experience: "Experience", project: "Project", education: "Education", pcb: "PCB project" },
+  kinds: {
+    experience: "Experience",
+    project: "Project",
+    education: "Education",
+    pcb: "PCB project",
+  },
   sampleTag: "sample",
   viewer: {
     loading: "Loading board…",
     hoverHint: "Hover a part to see what it does",
+    unlabelled: "No description yet. Name in the model:",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     reset: "Reset view",
   },
   site: {
-    description: "Portfolio of electronics and robotics work: circuit boards, embedded systems and robots.",
+    description:
+      "Portfolio of electronics and robotics work: circuit boards, embedded systems and robots.",
   },
 };

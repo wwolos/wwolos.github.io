@@ -18,7 +18,11 @@ function ViewerFrame({ entry }: { entry: TimelineEntry }) {
       <div className="bg-grid aspect-[16/10] w-full">
         <ClientOnly fallback={placeholder}>
           <Suspense fallback={placeholder}>
-            <PcbViewer label={`3D view of ${entry.title}`} parts={entry.pcb.parts} />
+            <PcbViewer
+              label={`3D view of ${entry.title}`}
+              model={entry.pcb.model}
+              parts={entry.pcb.parts}
+            />
           </Suspense>
         </ClientOnly>
       </div>
@@ -67,7 +71,9 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
             </div>
             <h3 className="mt-2 text-lg font-medium text-foreground">
               {entry.title}
-              {entry.place && <span className="font-normal text-muted-foreground"> · {entry.place}</span>}
+              {entry.place && (
+                <span className="font-normal text-muted-foreground"> · {entry.place}</span>
+              )}
             </h3>
             <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{entry.summary}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">

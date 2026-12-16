@@ -33,3 +33,5 @@ use the editor.
 
 - Portfolio content (profile, timeline entries) lives in `src/data/portfolio.ts`; components only render it. Why: the owner replaces content without touching layout.
 - three.js / React Three Fiber code is loaded with `React.lazy` behind `<ClientOnly>` (see `src/components/portfolio/Timeline.tsx`), never imported statically from a route. Why: routes are server-rendered and WebGL is browser-only.
+- The site is static: every route is listed in `pages` in `vite.config.ts` and prerendered, and nothing may need a server at runtime (no server functions, server routes or database). Why: the owner wants a fully static site.
+- Board models are GLB files referenced per project by `pcb.model` in the content file; hover descriptions match parts by node name (`pcb.parts[].node`). Never draw a board in code. Why: the owner swaps the model for each PCB project.
