@@ -50,20 +50,19 @@ export const profile = {
   name: "Wiktor Wołos",
   role: "Hobbyist maker — electronics & robotics",
   intro:
-    "In my free time I design circuit boards and build the robots they end up in — from schematic and layout to firmware and the first power-on.",
+    "In my free time I design circuit boards and build the robots they end up in - from schematic and layout to firmware and the first power-on.",
   about: [
     "I enjoy the whole path from an idea on paper to hardware that moves: picking parts, routing boards, bringing them up on the bench and writing the code that makes them useful.",
-    "Most of my projects sit where electronics meets motion — motor control, sensing and embedded software.",
+    "Most of my projects sit where electronics meets motion - motor control, sensing and embedded software.",
   ],
   facts: [
     { label: "Focus", value: "PCB design, embedded systems, robotics" },
-    { label: "Tools", value: "KiCad, C / C++, Python, ROS 2" },
-    { label: "Based in", value: "Your city" },
+    { label: "Tools", value: "KiCad, C / C++, Python, C#, Arduino, ESP32, STM32" },
+    { label: "Based in", value: "Radom, Poland" },
   ],
   contact: [
-    { label: "Email", value: "your.email@example.com" },
-    { label: "GitHub", value: "github.com/your-handle" },
-    { label: "LinkedIn", value: "linkedin.com/in/your-handle" },
+    { label: "Email", value: "wwolos.mail@gmail.com" },
+    { label: "GitHub", value: "github.com/wwolos" },
   ],
 };
 
