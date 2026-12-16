@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Portfolio content (profile, timeline entries) lives in `src/data/portfolio.ts`; components only render it. Why: the owner replaces content without touching layout.
+- three.js / React Three Fiber code is loaded with `React.lazy` behind `<ClientOnly>` (see `src/components/portfolio/Timeline.tsx`), never imported statically from a route. Why: routes are server-rendered and WebGL is browser-only.
